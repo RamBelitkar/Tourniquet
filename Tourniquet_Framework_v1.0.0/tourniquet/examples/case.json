@@ -1,0 +1,92 @@
+{
+  "today": "2027-02-20",
+  "services": [
+    {
+      "name": "Hotel",
+      "description": "Find and book hotel rooms",
+      "fields": [
+        {
+          "name": "city",
+          "description": "City of the hotel"
+        },
+        {
+          "name": "hotel_name",
+          "description": "Name of the hotel"
+        },
+        {
+          "name": "check_in",
+          "description": "Check-in date of the stay",
+          "kind": "date"
+        },
+        {
+          "name": "nights",
+          "description": "Number of nights to stay",
+          "kind": "number"
+        }
+      ],
+      "searches": [
+        {
+          "name": "FindHotel",
+          "description": "Search for a hotel",
+          "fields": [
+            "city",
+            "hotel_name"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "BookRoom",
+          "description": "Reserve rooms in a hotel",
+          "required": [
+            "city",
+            "hotel_name",
+            "check_in",
+            "nights"
+          ]
+        }
+      ]
+    }
+  ],
+  "conversation": [
+    {
+      "role": "user",
+      "content": "I need a hotel in London."
+    },
+    {
+      "role": "assistant",
+      "content": "I found The Grand Plaza and the Royal Garden Hotel."
+    },
+    {
+      "role": "user",
+      "content": "The Grand Plaza please, from March 3rd for two nights."
+    },
+    {
+      "role": "assistant",
+      "content": "Shall I book The Grand Plaza from March 3rd for 2 nights?"
+    },
+    {
+      "role": "user",
+      "content": "Wait, my flight has changed. Make it March 5th, and three nights."
+    }
+  ],
+  "results": {
+    "Hotel": [
+      {
+        "city": "London",
+        "hotel_name": "The Grand Plaza"
+      },
+      {
+        "city": "London",
+        "hotel_name": "Royal Garden Hotel"
+      }
+    ]
+  },
+  "action": "Hotel.BookRoom",
+  "arguments": {
+    "city": "London",
+    "hotel_name": "The Grand Plaza",
+    "check_in": "2027-03-03",
+    "nights": 2
+  }
+}
