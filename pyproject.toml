@@ -12,7 +12,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "The Tourniquet authors" }]
 keywords = ["llm", "agents", "multi-agent systems", "tool calling", "runtime repair", "guardrails"]
-classifiers = [
+classifiers = [fge
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
