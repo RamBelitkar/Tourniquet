@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "Ram Belitkar"
+name = "ram_belitkar"
 version = "1.0.0"
 description = "Check and repair the actions of language-model agents before they are carried out"
 readme = "README.md"
