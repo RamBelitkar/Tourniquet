@@ -10,10 +10,8 @@ An agent that books, pays or cancels can send one wrong value: the old date, the
 
 ## Install
 
-Get the wheel from the **Releases** page of this repository:
-
 ```bash
-pip install tourniquet_mas-1.0.0-py3-none-any.whl
+pip install tourniquet-mas
 tourniquet-mas demo
 ```
 
@@ -76,12 +74,12 @@ else:                              # "held"
 
 | Example | What goes wrong | What Tourniquet does |
 |---|---|---|
-| [Hotel](examples/01_hotel_change_of_mind.py) | The customer changed the date, the agent sends the old one | repairs the date and the nights |
-| [Clinic](examples/02_clinic_appointment.py) | The time was changed; in another call the agent invented a doctor | repairs the time; holds the invented doctor |
-| [Payment](examples/03_payment_with_tool_schema.py) | 500 was corrected to 50; a receiver was never named | sends 50; stops the second payment |
-| [Two agents](examples/04_two_agents_handoff.py) | A detail was lost between the first and the second agent | restores it from the note |
-| [With a model](examples/05_with_a_model.py) | "The yoga one": the rules cannot know who that is | asks a model one multiple-choice question |
-| [Tool-calling loop](examples/06_tool_calling_loop.py) | Shows where the guard goes in your own agent | |
+| [Hotel](https://github.com/RamBelitkar/Tourniquet/blob/main/examples/01_hotel_change_of_mind.py) | The customer changed the date, the agent sends the old one | repairs the date and the nights |
+| [Clinic](https://github.com/RamBelitkar/Tourniquet/blob/main/examples/02_clinic_appointment.py) | The time was changed; in another call the agent invented a doctor | repairs the time; holds the invented doctor |
+| [Payment](https://github.com/RamBelitkar/Tourniquet/blob/main/examples/03_payment_with_tool_schema.py) | 500 was corrected to 50; a receiver was never named | sends 50; stops the second payment |
+| [Two agents](https://github.com/RamBelitkar/Tourniquet/blob/main/examples/04_two_agents_handoff.py) | A detail was lost between the first and the second agent | restores it from the note |
+| [With a model](https://github.com/RamBelitkar/Tourniquet/blob/main/examples/05_with_a_model.py) | "The yoga one": the rules cannot know who that is | asks a model one multiple-choice question |
+| [Tool-calling loop](https://github.com/RamBelitkar/Tourniquet/blob/main/examples/06_tool_calling_loop.py) | Shows where the guard goes in your own agent | |
 
 All examples run without a model and without a network.
 
@@ -105,11 +103,11 @@ guard = Tourniquet(hotel, model=HuggingFace.load("Qwen/Qwen2.5-7B-Instruct"))   
 
 `FunctionModel(my_function)` connects anything else. With a model you can also let the whole team of the paper prepare the action: `guard.run_team(conversation, results)`.
 
-More in [docs/guide.md](docs/guide.md).
+More in [docs/guide.md](https://github.com/RamBelitkar/Tourniquet/blob/main/docs/guide.md).
 
 ## How it works
 
-![The framework around a team of agents](docs/how_it_works.png)
+![The framework around a team of agents](https://raw.githubusercontent.com/RamBelitkar/Tourniquet/main/docs/how_it_works.png)
 
 1. **Locate.** Every alarm names one field. All other fields are locked.
 2. **Take.** The value comes from the search results, then from the conversation, then from the usual value in the service description.
@@ -162,8 +160,8 @@ Please read this before you use it for anything that matters.
 
 ## Citation
 
-The paper is in preparation. Until then, please cite the software, see [CITATION.cff](CITATION.cff).
+The paper is in preparation. Until then, please cite the software, see [CITATION.cff](https://github.com/RamBelitkar/Tourniquet/blob/main/CITATION.cff).
 
 ## Licence
 
-Code: [MIT](LICENSE). The conversations in `reproduce/data` come from the Schema-Guided Dialogue dataset and stay under [CC BY-SA 4.0](reproduce/data/LICENSE.md).
+Code: [MIT](https://github.com/RamBelitkar/Tourniquet/blob/main/LICENSE). The conversations in `reproduce/data` come from the Schema-Guided Dialogue dataset and stay under [CC BY-SA 4.0](https://github.com/RamBelitkar/Tourniquet/blob/main/reproduce/data/LICENSE.md).
